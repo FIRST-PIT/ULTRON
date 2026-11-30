@@ -33,3 +33,16 @@ Shooter values are copied, not shared: `LAUNCHER_TARGET_VELOCITY` / `LAUNCHER_MI
 Shared robot hardware config names: `left_drive`, `right_drive` (both REVERSE: left was changed from FORWARD after the drive cables were re-seated in Nov 2026, and every team OpMode uses this; only the stock goBILDA reference `StarterBotAuto` keeps left FORWARD. The techtitans simulator's Ultron Bot still models the old wiring, so for a sim run use a scratch copy with left FORWARD), `intake` (REVERSE), `launcher` (DcMotorEx, REVERSE, velocity PIDF 40/0/0/12.5), `windmill` (CRServo, REVERSE), `imu`, `Webcam 1` (USB webcam, only used through `AprilTagWebCam`; mounted on the robot's back). Names in code must match the Control Hub configuration exactly.
 
 `TeamCode/docs/BioBuzzStarterbotAuto_How_It_Works.md` (also .pdf/.docx, plus `BioBuzzStarterbotAuto_Route.xlsx`) documents BioBuzzStarterbotAuto's steps, hub config, INIT hand-check, telemetry screen, and measured route values; update it when changing BioBuzzStarterbotAuto behavior. The `.md` is the source: after editing it, run `TeamCode/docs/BioBuzzStarterbotAuto_build_docs.sh` to regenerate the `.docx` and `.pdf` (flowchart source: `BioBuzzStarterbotAuto_flowchart.html`). BioBuzzStarterbotAuto is also run in the team's separate "techtitans" simulator, which lives outside this repo (`/Users/rameshkatta/StudioProjects/techtitans_simulator`): after changing `BioBuzzStarterbotAuto.java`, copy it into `TeamCode/src/org/firstinspires/ftc/teamcode/` there. The simulator's "Ultron Bot" (`Controller/src/virtual_robot/robots/classes/UltronBot.java`) registers each device under both its old Ultron name (`left_motor`, `shooter_motor`, `transfer_cont`, ...) and the goBILDA name used here (`left_drive`, `launcher`, `windmill`, ...), so the file runs there unchanged; a device added here needs the same alias there.
+
+## Git remotes and publishing
+
+Three remotes (`git remote -v`):
+- `origin` — personal fork, `aarkatta/FtcRobotController`. Local `master` tracks `origin/master`, so a plain `git push` on `master` goes here.
+- `team` — the team's repo, `FIRST-PIT/ULTRON` (default branch `master`). Push to it only by naming it: `git push team <branch>`.
+- `upstream` — the FIRST SDK repo (`FIRST-Tech-Challenge/FtcRobotController`). Read-only reference; never push to it.
+
+Rules:
+- Team changes go to `team` as a feature branch, then a PR into `FIRST-PIT/ULTRON` `master`. Don't push straight to the team's `master` without the user's explicit OK.
+- Personal changes go to `origin`. Keep `origin/master` and the team's `master` in sync by merging the same work into both.
+- `gh` must be logged in as `aarkatta` for pushes to `origin` (a 403 on `aarkatta/FtcRobotController` means the wrong account is active; `gh auth switch -u aarkatta`).
+- Commit and push only when the user asks. Don't create or delete branches on either remote without asking.
