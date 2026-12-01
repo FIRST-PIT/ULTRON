@@ -59,10 +59,15 @@ public class MecanumTeleOp extends OpMode {
         backLeft = hardwareMap.get(DcMotor.class, BACK_LEFT);
         backRight = hardwareMap.get(DcMotor.class, BACK_RIGHT);
 
-        frontLeft.setDirection(RIGHT_DIRECTION);
-        backLeft.setDirection(RIGHT_DIRECTION);
-        frontRight.setDirection(LEFT_DIRECTION);
-        backRight.setDirection(LEFT_DIRECTION);
+      //  frontLeft.setDirection(RIGHT_DIRECTION);
+      //  backLeft.setDirection(RIGHT_DIRECTION);
+      //  frontRight.setDirection(LEFT_DIRECTION);
+      //  backRight.setDirection(LEFT_DIRECTION);
+
+        frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
 
         // Odometry computer configuration
         odo.setOffsets(-84.0, -168.0, DistanceUnit.MM); //these are tuned for 3110-0002-0001 Product Insight #1
