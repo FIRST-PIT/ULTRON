@@ -35,8 +35,8 @@ import java.util.Locale;
  *
  * If the Pinpoint is missing, the robot does not drive at all (it can't know where it is).
  */
-@Autonomous(name = "Mecanum Auto", group = "Test")
-public class MecanumAuto extends OpMode {
+@Autonomous(name = "Mecanum Auto1 NOV 30", group = "Test")
+public class MecanumAuto1 extends OpMode {
 
     // ---- Names (must match the Driver Station configuration) ----
     private static final String FRONT_LEFT = "frontLeft";
@@ -53,11 +53,9 @@ public class MecanumAuto extends OpMode {
     private static final double FRONT_POD_SIDE_OFFSET_MM = -84.0;     // front pod, sideways from centre of rotation
     private static final double LEFT_POD_FORWARD_OFFSET_MM = -168.0;  // left pod, forward/back from centre of rotation
 
-    // ---- Route: each entry is a move relative to the robot's position when the step starts ----
+    // ---- Route: drive forward 4 ft (48 in = 1219.2 mm), then stop ----
     private static final Move[] ROUTE = {
-            new Move("Forward 600 mm", 600, 0, 0),
-            new Move("Turn left 90", 0, 0, 90),
-            new Move("Strafe right 300", 0, -300, 0),
+            new Move("Forward 4 ft", 1219.2, 0, 0),
     };
 
     // ---- Control and tolerances ----
@@ -88,10 +86,14 @@ public class MecanumAuto extends OpMode {
         backLeft = hardwareMap.get(DcMotor.class, BACK_LEFT);
         backRight = hardwareMap.get(DcMotor.class, BACK_RIGHT);
 
-        frontLeft.setDirection(LEFT_DIRECTION);
+        /*frontLeft.setDirection(LEFT_DIRECTION);
         backLeft.setDirection(LEFT_DIRECTION);
         frontRight.setDirection(RIGHT_DIRECTION);
-        backRight.setDirection(RIGHT_DIRECTION);
+        backRight.setDirection(RIGHT_DIRECTION);*/
+        frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
 
         try {
             odo = hardwareMap.get(GoBildaPinpointDriver.class, PINPOINT);
@@ -126,12 +128,12 @@ public class MecanumAuto extends OpMode {
             return;
         }
 
-        Move move = ROUTE[stepIndex];
         Pose2D pose = odo.getPosition();
         double x = pose.getX(DistanceUnit.MM);
         double y = pose.getY(DistanceUnit.MM);
         double heading = pose.getHeading(AngleUnit.RADIANS);
 
+        Move move = ROUTE[stepIndex];
         if (!stepStarted) {
             beginStep(move, x, y, heading);
         }
